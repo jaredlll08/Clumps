@@ -15,7 +15,7 @@ public class FabricEventHandler implements IEventHelper {
     public Either<IValueEvent, Integer> fireValueEvent(Player player, int value) {
         
         ValueEvent event = new ValueEvent(player, value);
-        if(FabricLoader.getInstance().isModLoaded("fabric")) {
+        if(FabricLoader.getInstance().isModLoaded("fabric-api")) {
             ClumpsEvents.VALUE_EVENT.invoker().handle(event);
         }
         
@@ -26,7 +26,7 @@ public class FabricEventHandler implements IEventHelper {
     public Either<IRepairEvent, Integer> fireRepairEvent(Player player, int value) {
         
         RepairEvent event = new RepairEvent(player, value);
-        if(FabricLoader.getInstance().isModLoaded("fabric")) {
+        if(FabricLoader.getInstance().isModLoaded("fabric-api")) {
             ClumpsEvents.REPAIR_EVENT.invoker().handle(event);
         }
         
